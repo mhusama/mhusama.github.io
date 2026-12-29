@@ -1,0 +1,84 @@
+---
+import { PROFILE, SKILL_GROUPS } from '../data/portfolio';
+---
+
+<section id="skills" class="border-y border-line bg-surface-muted/40">
+  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="reveal">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+        04 / Background & Stack
+      </p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        Education & Technical Skills
+      </h2>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="surface-card reveal flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                Education
+              </span>
+              <span class="rounded-full border border-line bg-surface-muted px-2.5 py-0.5 font-mono text-[11px] text-ink-secondary">
+                {PROFILE.education.location}
+              </span>
+            </div>
+
+            <h3 class="mt-5 text-2xl font-bold leading-snug text-ink">
+              {PROFILE.education.institution}
+            </h3>
+            <p class="mt-2 text-base font-medium text-ink-secondary">
+              {PROFILE.education.degree}
+            </p>
+            <p class="mt-1 font-mono text-xs text-ink-muted">
+              {PROFILE.education.period}
+            </p>
+          </div>
+
+          <div class="mt-8 rounded-xl border border-line bg-surface-muted/60 p-5">
+            <div class="flex items-baseline justify-between gap-4">
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                  Current CGPA
+                </div>
+                <div class="mt-1 font-mono text-4xl font-bold tracking-tight text-ink">
+                  {PROFILE.education.cgpa}
+                  <span class="text-lg font-medium text-ink-muted"> / 4.00</span>
+                </div>
+              </div>
+              <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-strong dark:text-accent">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+        {SKILL_GROUPS.map((group) => (
+          <div class="surface-card reveal rounded-2xl p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-ink">{group.label}</h3>
+              <span class="font-mono text-[11px] font-semibold text-accent">
+                {group.code}
+              </span>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <span class="rounded-md border border-line bg-surface-muted/70 px-2.5 py-1 font-mono text-xs font-medium text-ink-secondary">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

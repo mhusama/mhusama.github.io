@@ -1,0 +1,62 @@
+---
+import { COMPETITIVE_PROGRAMMING } from '../data/portfolio';
+---
+
+<section id="achievements" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+  <div class="reveal flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+        03 / Achievements
+      </p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        Competitive Programming
+      </h2>
+    </div>
+    <p class="font-mono text-xs font-medium text-ink-muted">
+      {COMPETITIVE_PROGRAMMING.focus}
+    </p>
+  </div>
+
+  <div class="mt-10 grid gap-6 md:grid-cols-3">
+    {COMPETITIVE_PROGRAMMING.achievements.map((item) => (
+      <article
+        class={`surface-card reveal relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-7 ${
+          item.highlight ? 'border-accent/50' : ''
+        }`}
+      >
+        {item.highlight && (
+          <div class="absolute inset-x-0 top-0 h-1 bg-accent" aria-hidden="true"></div>
+        )}
+
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                item.highlight
+                  ? 'bg-accent-soft text-accent-strong dark:text-accent'
+                  : 'border border-line bg-surface-muted text-ink-secondary'
+              }`}
+            >
+              {item.badge}
+            </span>
+          </div>
+
+          <div class="mt-5 font-mono text-3xl font-bold tracking-tight text-ink">
+            {item.metric}
+          </div>
+
+          <h3 class="mt-2 text-lg font-bold leading-snug text-ink">
+            {item.title}
+          </h3>
+          <p class="mt-1 text-sm font-medium text-accent">
+            {item.subtitle}
+          </p>
+        </div>
+
+        <p class="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-ink-muted">
+          {item.detail}
+        </p>
+      </article>
+    ))}
+  </div>
+</section>

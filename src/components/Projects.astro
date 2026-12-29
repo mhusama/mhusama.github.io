@@ -1,0 +1,77 @@
+---
+import { PROJECTS, PROJECT_FILTERS } from '../data/portfolio';
+import ProjectCard from './ProjectCard.astro';
+---
+
+<section id="projects" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+  <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+        01 / Selected Work
+      </p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        Projects
+      </h2>
+    </div>
+
+    <div
+      class="flex flex-wrap gap-2"
+      role="group"
+      aria-label="Filter projects by category"
+    >
+      {PROJECT_FILTERS.map((filter, idx) => (
+        <button
+          type="button"
+          class="tab-btn cursor-pointer rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
+          data-filter={filter.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {filter.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div id="projects-grid" class="mt-10 grid gap-6">
+    {PROJECTS.map((project) => (
+      <ProjectCard project={project} />
+    ))}
+  </div>
+
+  <p id="projects-empty" class="mt-8 hidden text-center text-sm text-ink-muted">
+    No projects match this filter.
+  </p>
+</section>
+
+<script is:inline>
+  (function () {
+    const buttons = document.querySelectorAll('.tab-btn[data-filter]');
+    const cards = document.querySelectorAll('.project-card[data-categories]');
+    const emptyState = document.getElementById('projects-empty');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', function () {
+        const filter = btn.getAttribute('data-filter') || 'all';
+
+        buttons.forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const cats = (card.getAttribute('data-categories') || '').split(/\s+/);
+          const show = filter === 'all' || cats.includes(filter);
+          card.classList.toggle('is-hidden', !show);
+          if (show) {
+            visibleCount += 1;
+            card.classList.add('is-visible');
+          }
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+      });
+    });
+  })();
+</script>
